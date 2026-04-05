@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Σύγκριση Κλασμάτων</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap');
+
+  :root {
+    --blue: #3B82F6;
+    --blue-light: #DBEAFE;
+    --orange: #F97316;
+    --orange-light: #FED7AA;
+    --bg: #F0F9FF;
+    --card: #FFFFFF;
+    --text: #1E3A5F;
+    --muted: #64748B;
+    --border: #CBD5E1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 20px 14px 40px;
+    color: var(--text);
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--blue);
+  }
+
+  header p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  .compare-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .frac-card {
+    background: var(--card);
+    border-radius: 22px;
+    box-shadow: 0 3px 18px rgba(59,130,246,0.10);
+    padding: 22px 18px 20px;
+    flex: 1 1 280px;
+    max-width: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 0.4px;
+  }
+
+  .card-A .card-title { color: var(--blue); }
+  .card-B .card-title { color: var(--orange); }
+
+  .frac-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    line-height: 1;
+  }
+
+  .frac-num, .frac-den {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.8rem;
+    min-width: 56px;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .card-A .frac-num, .card-A .frac-den { color: var(--blue); }
+  .card-B .frac-num, .card-B .frac-den { color: var(--orange); }
+
+  .frac-bar-line {
+    width: 64px;
+    height: 4px;
+    border-radius: 2px;
+    margin: 5px 0;
+  }
+
+  .card-A .frac-bar-line { background: var(--blue); }
+  .card-B .frac-bar-line { background: var(--orange); }
+
+  .circle-wrap { line-height: 0; }
+
+  .sliders-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .slider-label {
+    font-size: 0.80rem;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 11px;
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .card-A input[type=range] {
+    background: linear-gradient(
+      to right,
+      var(--blue) 0%,
+      var(--blue) var(--pct,50%),
+      var(--blue-light) var(--pct,50%),
+      var(--blue-light) 100%
+    );
+  }
+
+  .card-B input[type=range] {
+    background: linear-gradient(
+      to right,
+      var(--orange) 0%,
+      var(--orange) var(--pct,50%),
+      var(--orange-light) var(--pct,50%),
+      var(--orange-light) 100%
+    );
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    cursor: grab;
+    transition: transform 0.15s;
+  }
+
+  input[type=range]:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(1.15);
+  }
+
+  .card-A input[type=range]::-webkit-slider-thumb { background: var(--blue); }
+  .card-B input[type=range]::-webkit-slider-thumb { background: var(--orange); }
+
+  input[type=range]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    cursor: grab;
+  }
+
+  .card-A input[type=range]::-moz-range-thumb { background: var(--blue); }
+  .card-B input[type=range]::-moz-range-thumb { background: var(--orange); }
+
+  .symbol-col {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .symbol-box {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.8rem;
+    color: #CBD5E1;
+    background: white;
+    border: 3px solid #E2E8F0;
+    border-radius: 18px;
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .help-btn {
+    display: block;
+    margin: 26px auto 0;
+    background: none;
+    border: 2.5px solid var(--border);
+    border-radius: 20px;
+    padding: 9px 26px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .help-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .help-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30,58,95,0.35);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .help-popup.open { display: flex; }
+
+  .help-popup-box {
+    background: white;
+    border-radius: 22px;
+    padding: 32px 28px 24px;
+    max-width: 340px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(59,130,246,0.18);
+  }
+
+  .help-popup-box .emoji {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+  }
+
+  .help-popup-box p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .help-popup-box p span { color: var(--blue); }
+
+  .help-close {
+    margin-top: 22px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 28px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .help-close:hover { background: #2563EB; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚖️ Σύγκριση Κλασμάτων</h1>
+  <p>Σύρε τις ράβδους για να αλλάξεις τα κλάσματα!</p>
+</header>
+
+<div class="compare-row">
+
+  <div class="frac-card card-A">
+    <div class="card-title">Κλάσμα Α</div>
+
+    <div class="frac-display">
+      <div class="frac-num" id="numA-disp">1</div>
+      <div class="frac-bar-line"></div>
+      <div class="frac-den" id="denA-disp">2</div>
+    </div>
+
+    <div class="circle-wrap">
+      <svg id="svgA" width="154" height="154" viewBox="0 0 154 154"></svg>
+    </div>
+
+    <div class="sliders-wrap">
+      <div class="slider-row">
+        <div class="slider-label">Αριθμητής (πάνω αριθμός)</div>
+        <input type="range" id="sliderNumA" min="0" max="20" value="1">
+      </div>
+      <div class="slider-row">
+        <div class="slider-label">Παρονομαστής (κάτω αριθμός)</div>
+        <input type="range" id="sliderDenA" min="1" max="20" value="2">
+      </div>
+    </div>
+  </div>
+
+  <div class="symbol-col">
+    <div class="symbol-box">?</div>
+  </div>
+
+  <div class="frac-card card-B">
+    <div class="card-title">Κλάσμα Β</div>
+
+    <div class="frac-display">
+      <div class="frac-num" id="numB-disp">1</div>
+      <div class="frac-bar-line"></div>
+      <div class="frac-den" id="denB-disp">3</div>
+    </div>
+
+    <div class="circle-wrap">
+      <svg id="svgB" width="154" height="154" viewBox="0 0 154 154"></svg>
+    </div>
+
+    <div class="sliders-wrap">
+      <div class="slider-row">
+        <div class="slider-label">Αριθμητής (πάνω αριθμός)</div>
+        <input type="range" id="sliderNumB" min="0" max="20" value="1">
+      </div>
+      <div class="slider-row">
+        <div class="slider-label">Παρονομαστής (κάτω αριθμός)</div>
+        <input type="range" id="sliderDenB" min="1" max="20" value="3">
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<button class="help-btn" onclick="document.getElementById('helpPopup').classList.add('open')">❓ Χρειάζομαι βοήθεια</button>
+
+<div class="help-popup" id="helpPopup">
+  <div class="help-popup-box">
+    <div class="emoji">🤖</div>
+    <p>Ρώτησε τον<br><span>βοηθό Τεχνητής Νοημοσύνης!</span></p>
+    <button class="help-close" onclick="document.getElementById('helpPopup').classList.remove('open')">Εντάξει!</button>
+  </div>
+</div>
+
+<script>
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function drawPie(svgEl, num, den, fill, light) {
+    const R = 68, cx = 77, cy = 77;
+    while (svgEl.firstChild) svgEl.removeChild(svgEl.firstChild);
+
+    const bg = document.createElementNS(NS, 'circle');
+    bg.setAttribute('cx', cx);
+    bg.setAttribute('cy', cy);
+    bg.setAttribute('r', R);
+    bg.setAttribute('fill', light);
+    svgEl.appendChild(bg);
+
+    for (let i = 0; i < den; i++) {
+      const a1 = (i / den) * 2 * Math.PI - Math.PI / 2;
+      const a2 = ((i + 1) / den) * 2 * Math.PI - Math.PI / 2;
+      const x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1);
+      const x2 = cx + R * Math.cos(a2), y2 = cy + R * Math.sin(a2);
+      const large = den === 1 ? 1 : 0;
+
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', `M${cx},${cy} L${x1},${y1} A${R},${R} 0 ${large},1 ${x2},${y2} Z`);
+      p.setAttribute('fill', i < num ? fill : light);
+
+      if (den > 1) {
+        p.setAttribute('stroke', '#fff');
+        p.setAttribute('stroke-width', '2.5');
+      }
+
+      svgEl.appendChild(p);
+    }
+
+    const ring = document.createElementNS(NS, 'circle');
+    ring.setAttribute('cx', cx);
+    ring.setAttribute('cy', cy);
+    ring.setAttribute('r', R);
+    ring.setAttribute('fill', 'none');
+    ring.setAttribute('stroke', fill);
+    ring.setAttribute('stroke-width', '3');
+    svgEl.appendChild(ring);
+  }
+
+  function setTrack(slider) {
+    const min = +slider.min, max = +slider.max, val = +slider.value;
+    const pct = ((val - min) / (max - min)) * 100;
+    slider.style.setProperty('--pct', pct + '%');
+  }
+
+  function update(side) {
+    const ns = document.getElementById('sliderNum' + side);
+    const ds = document.getElementById('sliderDen' + side);
+    const isA = side === 'A';
+
+    let den = +ds.value;
+    let num = +ns.value;
+
+    if (num > den) {
+      num = den;
+      ns.value = num;
+    }
+
+    ns.max = den > 20 ? 20 : den;
+
+    document.getElementById('num' + side + '-disp').textContent = num;
+    document.getElementById('den' + side + '-disp').textContent = den;
+
+    setTrack(ns);
+    setTrack(ds);
+
+    drawPie(
+      document.getElementById('svg' + side),
+      num,
+      den,
+      isA ? '#3B82F6' : '#F97316',
+      isA ? '#DBEAFE' : '#FED7AA'
+    );
+  }
+
+  ['A', 'B'].forEach(side => {
+    document.getElementById('sliderNum' + side).addEventListener('input', () => update(side));
+    document.getElementById('sliderDen' + side).addEventListener('input', () => update(side));
+    update(side);
+  });
+</script>
+
+</body>
+</html>
